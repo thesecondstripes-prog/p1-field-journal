@@ -21,8 +21,7 @@ import net.runelite.client.ui.NavigationButton;
 
 @PluginDescriptor(
     name = "P1 Field Journal",
-    description = "Track one quest and observe the opening Rune Mysteries milestone",
-    enabledByDefault = false
+    description = "Track one quest and observe the opening Rune Mysteries milestone"
 )
 public final class JournalPlugin extends Plugin
 {

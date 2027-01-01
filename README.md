@@ -4,7 +4,7 @@ Pin one quest in a RuneLite sidebar and watch its status change. A red shield op
 
 ## Using the journal
 
-1. Enable **P1 Field Journal** and open the shield in the sidebar.
+1. Install **P1 Field Journal** and open the shield in the sidebar. The panel starts idle.
 2. Choose a quest and select **Track**. The journal waits for two consecutive game ticks with the same reading.
 3. Select **Pause** to clear the readings. Selecting a different quest also clears them. Select **Track** to begin again.
 
