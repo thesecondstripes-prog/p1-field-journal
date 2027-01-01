@@ -45,6 +45,21 @@ public final class JournalChecks
         require(journal.stopped());
 
         reject(new Journal());
+        // A transient stage change followed by a rollback breaks continuity.
+        Journal rollback = started();
+        rollback.observe(IN_PROGRESS, true, 1, 1);
+        rollback.observe(NOT_STARTED, true, 0, 0);
+        reject(rollback);
+
+        Journal recovered = started();
+        recovered.observe(IN_PROGRESS, true, 1, 1);
+        recovered.observe(NOT_STARTED, true, 0, 0);
+        recovered.observe(NOT_STARTED, true, 0, 0);
+        recovered.observe(IN_PROGRESS, true, 1, 1);
+        require(!recovered.stopped());
+        require(recovered.observe(IN_PROGRESS, true, 1, 1).contains("Quest start observed"));
+        require(recovered.stopped());
+
         Journal single = new Journal();
         single.observe(NOT_STARTED, true, 0, 0);
         reject(single);

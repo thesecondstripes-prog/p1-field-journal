@@ -31,13 +31,10 @@ final class Journal
         {
             boolean initial = state == QuestState.NOT_STARTED && stage == 0 && count == 0;
             boolean accepted = state == QuestState.IN_PROGRESS && stage == 1 && count == 1;
-            if (!initial && !accepted)
+            // A rollback needs two fresh initial readings before another start.
+            if (!accepted)
             {
-                baseline = false;
-            }
-            if (stable && initial)
-            {
-                baseline = true;
+                baseline = initial && stable;
             }
             if (stable && accepted && baseline)
             {
