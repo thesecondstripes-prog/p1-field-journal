@@ -1,0 +1,30 @@
+plugins { id 'java' }
+
+group = 'p1.journal'
+version = '1.0.0'
+
+repositories {
+    maven {
+        url = uri('https://repo.runelite.net')
+        content { includeGroupByRegex('net\\.runelite.*') }
+    }
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly 'net.runelite:client:1.13.10'
+    testImplementation 'net.runelite:client:1.13.10'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(11)
+}
+
+tasks.register('checkJournal', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'p1.journal.JournalChecks'
+    systemProperty 'java.awt.headless', 'true'
+}
+check.dependsOn checkJournal
